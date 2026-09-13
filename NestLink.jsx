@@ -5,10 +5,7 @@ import {
   Megaphone, Calendar, Menu, User as UserIcon,
 } from 'lucide-react';
 
-/* ------------------------------------------------------------------ */
-/*  Seed data — everything below lives in React state only.            */
-/*  No backend, no database yet: that arrives in a later evaluation.   */
-/* ------------------------------------------------------------------ */
+//React No database so fixed
 
 const TODAY = new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' });
 
@@ -99,9 +96,7 @@ function statusTone(status) {
   return status === 'Completed' ? 'success' : status === 'Open' ? 'warning' : 'info';
 }
 
-/* ------------------------------------------------------------------ */
-/*  Small UI atoms                                                     */
-/* ------------------------------------------------------------------ */
+//Small UI
 
 function Field({ label, children }) {
   return (
@@ -154,9 +149,7 @@ function StatChip({ label, value, icon: Icon, onClick }) {
   );
 }
 
-/* ------------------------------------------------------------------ */
-/*  Generic Board — powers the simpler feed-style modules              */
-/* ------------------------------------------------------------------ */
+//General Board- for some normal stuff basic things
 
 function Board({ user, icon, title, subtitle, addLabel = 'Add', fields, filters, items, setItems, renderItem, itemExtra }) {
   const [open, setOpen] = useState(false);
@@ -242,9 +235,7 @@ function Board({ user, icon, title, subtitle, addLabel = 'Add', fields, filters,
   );
 }
 
-/* ------------------------------------------------------------------ */
-/*  Login                                                              */
-/* ------------------------------------------------------------------ */
+//Login
 
 function LoginScreen({ theme, onToggleTheme, onLogin }) {
   const [name, setName] = useState('');
@@ -312,9 +303,7 @@ function LoginScreen({ theme, onToggleTheme, onLogin }) {
   );
 }
 
-/* ------------------------------------------------------------------ */
-/*  Shell — sidebar + topbar                                           */
-/* ------------------------------------------------------------------ */
+//Sidebar and Topbar
 
 const NAV = [
   { id: 'dashboard', label: 'Dashboard', icon: Home },
@@ -371,9 +360,7 @@ function TopBar({ user, page, theme, onToggleTheme, onMenu, onLogout }) {
   );
 }
 
-/* ------------------------------------------------------------------ */
-/*  Dashboard                                                          */
-/* ------------------------------------------------------------------ */
+//Dashboard
 
 function Dashboard({ user, notices, events, poll, onVote, stats, onNavigate }) {
   const hour = new Date().getHours();
@@ -445,9 +432,7 @@ function Dashboard({ user, notices, events, poll, onVote, stats, onNavigate }) {
   );
 }
 
-/* ------------------------------------------------------------------ */
-/*  Maintenance & Repairs                                              */
-/* ------------------------------------------------------------------ */
+//Maintainance and Repairs
 
 function Maintenance({ user, requests, setRequests }) {
   const [open, setOpen] = useState(false);
@@ -538,9 +523,7 @@ function Maintenance({ user, requests, setRequests }) {
   );
 }
 
-/* ------------------------------------------------------------------ */
-/*  Verified Local Services                                            */
-/* ------------------------------------------------------------------ */
+//Default Data until Database
 
 const SERVICE_CATEGORIES = ['Plumber', 'Electrician', 'Maid', 'Tutor', 'Cook', 'Carpenter', 'Driver', 'Pet Sitter'];
 
@@ -640,9 +623,7 @@ function Services({ user, services, setServices }) {
   );
 }
 
-/* ------------------------------------------------------------------ */
-/*  Marketplace                                                        */
-/* ------------------------------------------------------------------ */
+//Marketplace
 
 const MARKET_CATEGORIES = ['Furniture', 'Books', 'Cycles', 'Plants', 'Electronics', 'Other'];
 const CONDITIONS = ['New', 'Like new', 'Good', 'Fair'];
@@ -713,9 +694,7 @@ function Marketplace({ user, listings, setListings }) {
   );
 }
 
-/* ------------------------------------------------------------------ */
-/*  Visitors & Deliveries                                              */
-/* ------------------------------------------------------------------ */
+//Visitors and Deliveries
 
 const VISITOR_TYPES = ['Visitor', 'Delivery', 'Cab', 'House Help'];
 
@@ -788,9 +767,7 @@ function Visitors({ user, log, setLog }) {
   );
 }
 
-/* ------------------------------------------------------------------ */
-/*  Simple feed modules built on Board                                 */
-/* ------------------------------------------------------------------ */
+// Simple feed modules built on Board                                
 
 function NearbyPlaces({ user, places, setPlaces }) {
   return (
@@ -965,9 +942,7 @@ function SafetyReports({ user, items, setItems }) {
   );
 }
 
-/* ------------------------------------------------------------------ */
-/*  Styles                                                             */
-/* ------------------------------------------------------------------ */
+//Styles
 
 const STYLES = `
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&display=swap');
@@ -1232,9 +1207,7 @@ class ErrorBoundary extends React.Component {
   }
 }
 
-/* ------------------------------------------------------------------ */
-/*  App                                                                */
-/* ------------------------------------------------------------------ */
+//App
 
 export default function NestLinkApp() {
   const [theme, setTheme] = useState('light');
