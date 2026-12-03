@@ -1,11 +1,9 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useState } from 'react';
 import {
   Home, Wrench, ShieldCheck, MapPin, Truck, Search, ShoppingBag, HeartHandshake,
   PawPrint, AlertTriangle, Sun, Moon, LogOut, Plus, X, Star, ThumbsUp, Phone,
   Megaphone, Calendar, Menu, User as UserIcon,
 } from 'lucide-react';
-
-//react only no database yet for just some normal stuff
 
 const TODAY = new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' });
 
@@ -35,15 +33,15 @@ const SEED_POLL = {
 };
 
 const SEED_MAINTENANCE = [
-  { id: 1, issue: 'Lift not working', location: 'Block B', house: 'B-204', name: 'Aarohi Bhatia', status: 'In Progress', assignedTo: 'Vikram · Lift Technician', date: 'Today', rating: null },
-  { id: 2, issue: 'Water leakage in basement', location: 'Block A parking', house: 'A-101', name: 'Kunal Verma', status: 'Open', assignedTo: null, date: 'Yesterday', rating: null },
-  { id: 3, issue: 'Streetlight flickering', location: 'Near Gate 2', house: 'C-305', name: 'Meher Khanna', status: 'Completed', assignedTo: 'Rohan · Electrician', date: '3 days ago', rating: 4 },
+  { id: 1, issue: 'Lift not working', location: 'Block B', house: 'B-204', name: 'Priya Nair', status: 'In Progress', assignedTo: 'Vikram · Lift Technician', date: 'Today', rating: null },
+  { id: 2, issue: 'Water leakage in basement', location: 'Block A parking', house: 'A-101', name: 'Arjun Mehta', status: 'Open', assignedTo: null, date: 'Yesterday', rating: null },
+  { id: 3, issue: 'Streetlight flickering', location: 'Near Gate 2', house: 'C-305', name: 'Fatima Sheikh', status: 'Completed', assignedTo: 'Ramesh · Electrician', date: '3 days ago', rating: 4 },
 ];
 
 const SEED_SERVICES = [
-  { id: 1, category: 'Plumber', name: 'Mahesh Plumbing Services', phone: '98765 43210', addedBy: 'A-101', reviews: [{ house: 'B-204', stars: 5, comment: 'Fixed our tap in 10 minutes.' }] },
-  { id: 2, category: 'Electrician', name: 'Rohan Electricals', phone: '91234 56780', addedBy: 'C-305', reviews: [{ house: 'A-101', stars: 4, comment: 'Reliable, slightly pricey.' }] },
-  { id: 3, category: 'Maid', name: 'Shanti Home Care', phone: '99887 66554', addedBy: 'B-204', reviews: [] },
+  { id: 1, category: 'Plumber', name: 'Suresh Yadav', phone: '98765 43210', addedBy: 'A-101', reviews: [{ house: 'B-204', stars: 5, comment: 'Fixed our tap in 10 minutes.' }] },
+  { id: 2, category: 'Electrician', name: 'Ramesh Singh', phone: '91234 56780', addedBy: 'C-305', reviews: [{ house: 'A-101', stars: 4, comment: 'Reliable, slightly pricey.' }] },
+  { id: 3, category: 'Maid', name: 'Kamla Devi', phone: '99887 66554', addedBy: 'B-204', reviews: [] },
 ];
 
 const SEED_PLACES = [
@@ -54,7 +52,7 @@ const SEED_PLACES = [
 
 const SEED_VISITORS = [
   { id: 1, name: 'Swiggy delivery', type: 'Delivery', flat: 'A-101', purpose: 'Food delivery', time: '8:42 PM', status: 'Checked out' },
-  { id: 2, name: 'Mr. Arora (guest)', type: 'Visitor', flat: 'B-204', purpose: 'Family visit', time: '6:10 PM', status: 'Checked in' },
+  { id: 2, name: 'Mr. Kapoor (guest)', type: 'Visitor', flat: 'B-204', purpose: 'Family visit', time: '6:10 PM', status: 'Checked in' },
 ];
 
 const SEED_LOSTFOUND = [
@@ -63,18 +61,18 @@ const SEED_LOSTFOUND = [
 ];
 
 const SEED_MARKET = [
-  { id: 1, item: 'Study table', category: 'Furniture', price: '1500', condition: 'Good', house: 'B-204', name: 'Aarohi Bhatia', date: '2 days ago' },
-  { id: 2, item: 'Bookshelf', category: 'Furniture', price: '800', condition: 'Fair', house: 'A-101', name: 'Kunal Verma', date: '5 days ago' },
+  { id: 1, item: 'Study table', category: 'Furniture', price: '1500', condition: 'Good', house: 'B-204', name: 'Priya Nair', date: '2 days ago' },
+  { id: 2, item: 'Bookshelf', category: 'Furniture', price: '800', condition: 'Fair', house: 'A-101', name: 'Arjun Mehta', date: '5 days ago' },
 ];
 
 const SEED_HELP = [
-  { id: 1, need: 'O+ blood donor needed urgently', urgency: 'Urgent', house: 'C-305', name: 'Meher Khanna', date: 'Today', helpers: ['A-101'] },
-  { id: 2, need: 'Can someone lend a drill machine?', urgency: 'Normal', house: 'B-204', name: 'Aarohi Bhatia', date: 'Yesterday', helpers: [] },
+  { id: 1, need: 'O+ blood donor needed urgently', urgency: 'Urgent', house: 'C-305', name: 'Fatima Sheikh', date: 'Today', helpers: ['A-101'] },
+  { id: 2, need: 'Can someone lend a drill machine?', urgency: 'Normal', house: 'B-204', name: 'Priya Nair', date: 'Yesterday', helpers: [] },
 ];
 
 const SEED_PETS = [
   { id: 1, type: 'Pet Walker', title: 'Looking for an evening dog walker', details: 'For a friendly labrador, 6–7pm daily.', house: 'A-101', date: '3 days ago' },
-  { id: 2, type: 'Vet Recommendation', title: "Dr. Neha's clinic", details: 'Great with nervous pets, open till 9pm.', house: 'C-305', date: '1 week ago' },
+  { id: 2, type: 'Vet Recommendation', title: "Dr. Anand's clinic", details: 'Great with nervous pets, open till 9pm.', house: 'C-305', date: '1 week ago' },
 ];
 
 const SEED_SAFETY = [
@@ -86,8 +84,8 @@ const STATUS_FLOW = ['Open', 'Assigned', 'In Progress', 'Completed'];
 
 function assignWorker(issue) {
   const t = issue.toLowerCase();
-  if (t.includes('electric') || t.includes('wiring') || t.includes('light')) return 'Rohan · Electrician';
-  if (t.includes('water') || t.includes('leak') || t.includes('pipe') || t.includes('plumb')) return 'Mahesh · Plumber';
+  if (t.includes('electric') || t.includes('wiring') || t.includes('light')) return 'Ramesh · Electrician';
+  if (t.includes('water') || t.includes('leak') || t.includes('pipe') || t.includes('plumb')) return 'Suresh · Plumber';
   if (t.includes('lift') || t.includes('elevator')) return 'Vikram · Lift Technician';
   return 'Maintenance Staff';
 }
@@ -96,7 +94,9 @@ function statusTone(status) {
   return status === 'Completed' ? 'success' : status === 'Open' ? 'warning' : 'info';
 }
 
-//small ui
+/* ------------------------------------------------------------------ */
+/*  Small UI atoms                                                     */
+/* ------------------------------------------------------------------ */
 
 function Field({ label, children }) {
   return (
@@ -141,7 +141,7 @@ function EmptyState({ text }) {
 
 function StatChip({ label, value, icon: Icon, onClick }) {
   return (
-    <button type="button" className="stat-chip" onClick={onClick} aria-label={`View ${label.toLowerCase()}`}>
+    <button className="stat-chip" onClick={onClick}>
       <Icon size={18} />
       <span className="stat-value">{value}</span>
       <span className="stat-label">{label}</span>
@@ -149,13 +149,13 @@ function StatChip({ label, value, icon: Icon, onClick }) {
   );
 }
 
-//generic board for the simpler feed style modules
-
+/* ------------------------------------------------------------------ */
+/*  Generic Board — powers the simpler feed-style modules              */
+/* ------------------------------------------------------------------ */
 
 function Board({ user, icon, title, subtitle, addLabel = 'Add', fields, filters, items, setItems, renderItem, itemExtra }) {
   const [open, setOpen] = useState(false);
   const [filter, setFilter] = useState(filters ? filters[0].key : null);
-  const [formError, setFormError] = useState('');
   const [form, setForm] = useState(() => {
     const f = {};
     fields.forEach((fl) => { f[fl.key] = fl.type === 'select' ? fl.options[0] : ''; });
@@ -166,16 +166,12 @@ function Board({ user, icon, title, subtitle, addLabel = 'Add', fields, filters,
     const f = {};
     fields.forEach((fl) => { f[fl.key] = fl.type === 'select' ? fl.options[0] : ''; });
     setForm(f);
-    setFormError('');
   }
 
   function handleSubmit(e) {
     e.preventDefault();
     const missing = fields.some((fl) => fl.required !== false && fl.type !== 'select' && !String(form[fl.key] || '').trim());
-    if (missing) {
-      setFormError('Please complete the required fields before posting.');
-      return;
-    }
+    if (missing) return;
     const newItem = {
       id: Date.now(),
       date: TODAY,
@@ -198,7 +194,7 @@ function Board({ user, icon, title, subtitle, addLabel = 'Add', fields, filters,
         title={title}
         subtitle={subtitle}
         action={
-          <Button variant="primary" onClick={() => { setOpen((o) => !o); setFormError(''); }}>
+          <Button variant="primary" onClick={() => setOpen((o) => !o)}>
             {open ? <X size={16} /> : <Plus size={16} />}<span>{open ? 'Cancel' : addLabel}</span>
           </Button>
         }
@@ -206,7 +202,7 @@ function Board({ user, icon, title, subtitle, addLabel = 'Add', fields, filters,
       {filters && (
         <div className="chip-row">
           {filters.map((f) => (
-            <button type="button" key={f.key} className={'chip' + (filter === f.key ? ' chip-active' : '')} aria-pressed={filter === f.key} onClick={() => setFilter(f.key)}>
+            <button key={f.key} className={'chip' + (filter === f.key ? ' chip-active' : '')} onClick={() => setFilter(f.key)}>
               {f.label}
             </button>
           ))}
@@ -217,17 +213,16 @@ function Board({ user, icon, title, subtitle, addLabel = 'Add', fields, filters,
           {fields.map((fl) => (
             <Field key={fl.key} label={fl.label}>
               {fl.type === 'select' ? (
-                <select className="input" value={form[fl.key]} onChange={(e) => { setForm((f) => ({ ...f, [fl.key]: e.target.value })); setFormError(''); }}>
+                <select className="input" value={form[fl.key]} onChange={(e) => setForm((f) => ({ ...f, [fl.key]: e.target.value }))}>
                   {fl.options.map((o) => <option key={o} value={o}>{o}</option>)}
                 </select>
               ) : fl.type === 'textarea' ? (
-                <textarea className="input textarea" placeholder={fl.placeholder} value={form[fl.key]} onChange={(e) => { setForm((f) => ({ ...f, [fl.key]: e.target.value })); setFormError(''); }} />
+                <textarea className="input textarea" placeholder={fl.placeholder} value={form[fl.key]} onChange={(e) => setForm((f) => ({ ...f, [fl.key]: e.target.value }))} />
               ) : (
-                <input className="input" type="text" placeholder={fl.placeholder} value={form[fl.key]} onChange={(e) => { setForm((f) => ({ ...f, [fl.key]: e.target.value })); setFormError(''); }} />
+                <input className="input" type="text" placeholder={fl.placeholder} value={form[fl.key]} onChange={(e) => setForm((f) => ({ ...f, [fl.key]: e.target.value }))} />
               )}
             </Field>
           ))}
-          {formError && <p className="form-error" role="alert">{formError}</p>}
           <Button type="submit" variant="primary">{addLabel}</Button>
         </form>
       )}
@@ -242,26 +237,23 @@ function Board({ user, icon, title, subtitle, addLabel = 'Add', fields, filters,
   );
 }
 
-//login
+/* ------------------------------------------------------------------ */
+/*  Login                                                              */
+/* ------------------------------------------------------------------ */
 
 function LoginScreen({ theme, onToggleTheme, onLogin }) {
   const [name, setName] = useState('');
   const [house, setHouse] = useState('');
-  const [error, setError] = useState('');
 
   function submit(e) {
     e.preventDefault();
-    if (!name.trim() || !house.trim()) {
-      setError('Enter both your name and house number to continue.');
-      return;
-    }
-    setError('');
+    if (!name.trim() || !house.trim()) return;
     onLogin({ name: name.trim(), house: house.trim().toUpperCase() });
   }
 
   return (
     <div className="login-screen">
-      <button type="button" className="icon-btn login-theme-toggle" onClick={onToggleTheme} aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}>
+      <button className="icon-btn login-theme-toggle" onClick={onToggleTheme} aria-label="Toggle theme">
         {theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}
       </button>
       <div className="login-visual">
@@ -281,27 +273,15 @@ function LoginScreen({ theme, onToggleTheme, onLogin }) {
         <p>Your community, connected — beyond visitor logs and security gates.</p>
       </div>
       <div className="login-panel">
-        <form onSubmit={submit} className="login-form" noValidate>
+        <form onSubmit={submit} className="login-form">
           <h1>Welcome home</h1>
           <p className="text-muted">Enter your name and house number to see NestLink for your flat.</p>
           <Field label="Your name">
-            <input
-              className={'input' + (error && !name.trim() ? ' input-error' : '')}
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder="e.g. Aarohi Bhatia"
-              autoFocus
-            />
+            <input className="input" value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Priya Nair" autoFocus />
           </Field>
           <Field label="House / flat number">
-            <input
-              className={'input' + (error && !house.trim() ? ' input-error' : '')}
-              value={house}
-              onChange={(e) => setHouse(e.target.value)}
-              placeholder="e.g. B-204"
-            />
+            <input className="input" value={house} onChange={(e) => setHouse(e.target.value)} placeholder="e.g. B-204" />
           </Field>
-          {error && <p className="login-error" role="alert">{error}</p>}
           <Button type="submit" variant="primary" className="login-submit">Enter NestLink</Button>
           <p className="login-note">No accounts yet — this early build keeps everything in this browser tab, nothing is saved beyond your visit.</p>
         </form>
@@ -310,7 +290,9 @@ function LoginScreen({ theme, onToggleTheme, onLogin }) {
   );
 }
 
-//sidebar and topbar
+/* ------------------------------------------------------------------ */
+/*  Shell — sidebar + topbar                                           */
+/* ------------------------------------------------------------------ */
 
 const NAV = [
   { id: 'dashboard', label: 'Dashboard', icon: Home },
@@ -328,19 +310,17 @@ const NAV = [
 function Sidebar({ page, onNavigate, mobileOpen, onClose }) {
   return (
     <>
-      {mobileOpen && <button type="button" className="sidebar-scrim" onClick={onClose} aria-label="Close navigation menu" />}
-      <aside className={'sidebar' + (mobileOpen ? ' sidebar-open' : '')} aria-label="Primary navigation">
+      {mobileOpen && <div className="sidebar-scrim" onClick={onClose} />}
+      <aside className={'sidebar' + (mobileOpen ? ' sidebar-open' : '')}>
         <div className="sidebar-brand">
           <span className="brand-mark">N</span>
           <span className="brand-word">NestLink</span>
         </div>
-        <nav className="nav-list" aria-label="NestLink pages">
+        <nav className="nav-list">
           {NAV.map((n) => (
             <button
               key={n.id}
-              type="button"
               className={'nav-item' + (page === n.id ? ' nav-item-active' : '')}
-              aria-current={page === n.id ? 'page' : undefined}
               onClick={() => { onNavigate(n.id); onClose(); }}
             >
               <n.icon size={18} />
@@ -358,18 +338,20 @@ function TopBar({ user, page, theme, onToggleTheme, onMenu, onLogout }) {
   const current = NAV.find((n) => n.id === page);
   return (
     <header className="topbar">
-      <button type="button" className="icon-btn menu-btn" onClick={onMenu} aria-label="Open menu"><Menu size={20} /></button>
+      <button className="icon-btn menu-btn" onClick={onMenu} aria-label="Open menu"><Menu size={20} /></button>
       <div className="topbar-title">{current ? current.label : 'NestLink'}</div>
       <div className="topbar-right">
         <span className="user-chip"><UserIcon size={14} /> {user.name} · House {user.house}</span>
-        <button type="button" className="icon-btn" onClick={onToggleTheme} aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}>{theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}</button>
-        <button type="button" className="icon-btn" onClick={onLogout} aria-label="Switch resident"><LogOut size={18} /></button>
+        <button className="icon-btn" onClick={onToggleTheme} aria-label="Toggle theme">{theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}</button>
+        <button className="icon-btn" onClick={onLogout} aria-label="Switch resident"><LogOut size={18} /></button>
       </div>
     </header>
   );
 }
 
-//dashboard
+/* ------------------------------------------------------------------ */
+/*  Dashboard                                                          */
+/* ------------------------------------------------------------------ */
 
 function Dashboard({ user, notices, events, poll, onVote, stats, onNavigate }) {
   const hour = new Date().getHours();
@@ -441,8 +423,6 @@ function Dashboard({ user, notices, events, poll, onVote, stats, onNavigate }) {
   );
 }
 
-//maintenance and repairs
-
 function Maintenance({ user, requests, setRequests }) {
   const [open, setOpen] = useState(false);
   const [issue, setIssue] = useState('');
@@ -486,13 +466,13 @@ function Maintenance({ user, requests, setRequests }) {
       />
       <div className="chip-row">
         {[['all', 'All'], ['mine', 'My requests'], ['Open', 'Open'], ['In Progress', 'In progress'], ['Completed', 'Completed']].map(([k, l]) => (
-          <button type="button" key={k} className={'chip' + (filter === k ? ' chip-active' : '')} aria-pressed={filter === k} onClick={() => setFilter(k)}>{l}</button>
+          <button key={k} className={'chip' + (filter === k ? ' chip-active' : '')} onClick={() => setFilter(k)}>{l}</button>
         ))}
       </div>
       {open && (
         <form className="add-panel" onSubmit={submit}>
-          <Field label="What's the issue?"><input className="input" value={issue} onChange={(e) => setIssue(e.target.value)} placeholder="e.g. Lift not working" required /></Field>
-          <Field label="Location"><input className="input" value={location} onChange={(e) => setLocation(e.target.value)} placeholder="e.g. Block B, ground floor" required /></Field>
+          <Field label="What's the issue?"><input className="input" value={issue} onChange={(e) => setIssue(e.target.value)} placeholder="e.g. Lift not working" /></Field>
+          <Field label="Location"><input className="input" value={location} onChange={(e) => setLocation(e.target.value)} placeholder="e.g. Block B, ground floor" /></Field>
           <Button type="submit" variant="primary">Submit request</Button>
         </form>
       )}
@@ -515,7 +495,7 @@ function Maintenance({ user, requests, setRequests }) {
                   <div className="rate-row">
                     <span className="text-muted">Rate the fix:</span>
                     {[1, 2, 3, 4, 5].map((s) => (
-                      <button type="button" key={s} className="star-btn" onClick={() => rate(r.id, s)} aria-label={`Rate this repair ${s} out of 5 stars`}><Star size={16} fill={s <= (r.rating || 0) ? 'currentColor' : 'none'} /></button>
+                      <button key={s} className="star-btn" onClick={() => rate(r.id, s)}><Star size={16} fill={s <= (r.rating || 0) ? 'currentColor' : 'none'} /></button>
                     ))}
                   </div>
                 ) : r.rating ? (
@@ -531,8 +511,6 @@ function Maintenance({ user, requests, setRequests }) {
     </div>
   );
 }
-
-//verified local services predefined coz of no database
 
 const SERVICE_CATEGORIES = ['Plumber', 'Electrician', 'Maid', 'Tutor', 'Cook', 'Carpenter', 'Driver', 'Pet Sitter'];
 
@@ -573,9 +551,9 @@ function Services({ user, services, setServices }) {
         }
       />
       <div className="chip-row">
-        <button type="button" className={'chip' + (filter === 'All' ? ' chip-active' : '')} aria-pressed={filter === 'All'} onClick={() => setFilter('All')}>All</button>
+        <button className={'chip' + (filter === 'All' ? ' chip-active' : '')} onClick={() => setFilter('All')}>All</button>
         {SERVICE_CATEGORIES.map((c) => (
-          <button type="button" key={c} className={'chip' + (filter === c ? ' chip-active' : '')} aria-pressed={filter === c} onClick={() => setFilter(c)}>{c}</button>
+          <button key={c} className={'chip' + (filter === c ? ' chip-active' : '')} onClick={() => setFilter(c)}>{c}</button>
         ))}
       </div>
       {open && (
@@ -585,8 +563,8 @@ function Services({ user, services, setServices }) {
               {SERVICE_CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
             </select>
           </Field>
-          <Field label="Name"><input className="input" value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} placeholder="e.g. Mahesh Sharma" required /></Field>
-          <Field label="Phone"><input className="input" type="tel" inputMode="tel" value={form.phone} onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))} placeholder="e.g. 98765 43210" required /></Field>
+          <Field label="Name"><input className="input" value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} placeholder="e.g. Suresh Kumar" /></Field>
+          <Field label="Phone"><input className="input" value={form.phone} onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))} placeholder="e.g. 98765 43210" /></Field>
           <Button type="submit" variant="primary">Add to directory</Button>
         </form>
       )}
@@ -597,7 +575,7 @@ function Services({ user, services, setServices }) {
             <div key={s.id} className="service-card">
               <Badge tone="default">{s.category}</Badge>
               <h3>{s.name}</h3>
-              <a className="phone-link" href={`tel:${s.phone.replace(/\s/g, '')}`} aria-label={`Call ${s.name} at ${s.phone}`}><Phone size={14} /> {s.phone}</a>
+              <a className="phone-link" href={`tel:${s.phone}`}><Phone size={14} /> {s.phone}</a>
               <div className="rating-row">
                 {avg ? (
                   <>
@@ -613,12 +591,12 @@ function Services({ user, services, setServices }) {
                 <div className="review-form">
                   <div className="star-picker">
                     {[1, 2, 3, 4, 5].map((n) => (
-                      <button key={n} type="button" className="star-btn" onClick={() => setReviewDraft((d) => ({ ...d, stars: n }))} aria-label={`Give ${n} out of 5 stars`}>
+                      <button key={n} type="button" className="star-btn" onClick={() => setReviewDraft((d) => ({ ...d, stars: n }))}>
                         <Star size={16} fill={n <= reviewDraft.stars ? 'currentColor' : 'none'} />
                       </button>
                     ))}
                   </div>
-                  <input className="input" placeholder="How was your experience?" aria-label="Your review" value={reviewDraft.comment} onChange={(e) => setReviewDraft((d) => ({ ...d, comment: e.target.value }))} />
+                  <input className="input" placeholder="How was your experience?" value={reviewDraft.comment} onChange={(e) => setReviewDraft((d) => ({ ...d, comment: e.target.value }))} />
                   <Button variant="primary" onClick={() => addReview(s.id)}>Post review</Button>
                 </div>
               ) : (
@@ -631,8 +609,6 @@ function Services({ user, services, setServices }) {
     </div>
   );
 }
-
-//marketplace
 
 const MARKET_CATEGORIES = ['Furniture', 'Books', 'Cycles', 'Plants', 'Electronics', 'Other'];
 const CONDITIONS = ['New', 'Like new', 'Good', 'Fair'];
@@ -664,13 +640,13 @@ function Marketplace({ user, listings, setListings }) {
       />
       {open && (
         <form className="add-panel" onSubmit={submit}>
-          <Field label="Item"><input className="input" value={form.item} onChange={(e) => setForm((f) => ({ ...f, item: e.target.value }))} placeholder="e.g. Study table" required /></Field>
+          <Field label="Item"><input className="input" value={form.item} onChange={(e) => setForm((f) => ({ ...f, item: e.target.value }))} placeholder="e.g. Study table" /></Field>
           <Field label="Category">
             <select className="input" value={form.category} onChange={(e) => setForm((f) => ({ ...f, category: e.target.value }))}>
               {MARKET_CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
             </select>
           </Field>
-          <Field label="Price (₹)"><input className="input" type="number" min="1" inputMode="numeric" value={form.price} onChange={(e) => setForm((f) => ({ ...f, price: e.target.value }))} placeholder="e.g. 1500" required /></Field>
+          <Field label="Price (₹)"><input className="input" value={form.price} onChange={(e) => setForm((f) => ({ ...f, price: e.target.value }))} placeholder="e.g. 1500" /></Field>
           <Field label="Condition">
             <select className="input" value={form.condition} onChange={(e) => setForm((f) => ({ ...f, condition: e.target.value }))}>
               {CONDITIONS.map((c) => <option key={c} value={c}>{c}</option>)}
@@ -683,7 +659,7 @@ function Marketplace({ user, listings, setListings }) {
         <div className="grid">
           {listings.map((l) => (
             <div key={l.id} className="market-card">
-              <div className="price-tag">₹{Number(l.price).toLocaleString('en-IN')}</div>
+              <div className="price-tag">₹{l.price}</div>
               <Badge tone="default">{l.category}</Badge>
               <h3>{l.item}</h3>
               <p className="text-muted">{l.condition} · {l.date}</p>
@@ -702,8 +678,6 @@ function Marketplace({ user, listings, setListings }) {
     </div>
   );
 }
-
-//visitors and deliveries
 
 const VISITOR_TYPES = ['Visitor', 'Delivery', 'Cab', 'House Help'];
 
@@ -739,12 +713,12 @@ function Visitors({ user, log, setLog }) {
         }
       />
       <div className="chip-row">
-        <button type="button" className={'chip' + (tab === 'mine' ? ' chip-active' : '')} aria-pressed={tab === 'mine'} onClick={() => setTab('mine')}>My flat</button>
-        <button type="button" className={'chip' + (tab === 'all' ? ' chip-active' : '')} aria-pressed={tab === 'all'} onClick={() => setTab('all')}>Whole society</button>
+        <button className={'chip' + (tab === 'mine' ? ' chip-active' : '')} onClick={() => setTab('mine')}>My flat</button>
+        <button className={'chip' + (tab === 'all' ? ' chip-active' : '')} onClick={() => setTab('all')}>Whole society</button>
       </div>
       {open && (
         <form className="add-panel" onSubmit={submit}>
-          <Field label="Name"><input className="input" value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} placeholder="e.g. Zomato delivery" required /></Field>
+          <Field label="Name"><input className="input" value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} placeholder="e.g. Zomato delivery" /></Field>
           <Field label="Type">
             <select className="input" value={form.type} onChange={(e) => setForm((f) => ({ ...f, type: e.target.value }))}>
               {VISITOR_TYPES.map((t) => <option key={t} value={t}>{t}</option>)}
@@ -775,8 +749,6 @@ function Visitors({ user, log, setLog }) {
     </div>
   );
 }
-
-//simple feed modules built on board
 
 function NearbyPlaces({ user, places, setPlaces }) {
   return (
@@ -951,8 +923,6 @@ function SafetyReports({ user, items, setItems }) {
   );
 }
 
-//styles
-
 const STYLES = `
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&display=swap');
 
@@ -1012,9 +982,6 @@ const STYLES = `
 .login-form h1 { font-size: 1.9rem; }
 .login-submit { width: 100%; justify-content: center; padding: 12px; font-size: 1rem; }
 .login-note { font-size: 0.8rem; color: var(--text-muted); }
-.input-error { border-color: var(--danger); }
-.login-error { font-size: 0.85rem; color: var(--danger); margin-top: -6px; }
-.form-error { font-size: 0.85rem; color: var(--danger); }
 
 /* ---- App shell ---- */
 .app-shell { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
@@ -1038,7 +1005,7 @@ const STYLES = `
 .nav-item:hover { background: var(--surface-alt); color: var(--text); }
 .nav-item-active { background: var(--accent-soft); color: var(--accent-strong); border-left: 3px solid var(--accent); }
 .sidebar-footer { font-size: 0.72rem; color: var(--text-muted); padding: 10px; border-top: 1px solid var(--border); margin-top: 8px; }
-.sidebar-scrim { display: none; border: 0; padding: 0; }
+.sidebar-scrim { display: none; }
 
 .topbar {
   display: flex; align-items: center; gap: 14px; padding: 16px 28px; border-bottom: 1px solid var(--border);
@@ -1054,8 +1021,8 @@ const STYLES = `
 }
 .icon-btn:hover { background: var(--surface-alt); }
 
-.content { padding: clamp(20px, 2vw, 36px); flex: 1; }
-.page { display: flex; flex-direction: column; gap: 18px; width: 100%; max-width: 1440px; }
+.content { padding: 28px; flex: 1; }
+.page { display: flex; flex-direction: column; gap: 18px; max-width: 980px; }
 
 /* ---- Page header / shared bits ---- */
 .page-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
@@ -1131,8 +1098,8 @@ const STYLES = `
 .hero h1 { font-size: 2.1rem; }
 .hero-sub { color: var(--text-muted); margin-top: 6px; }
 
-.stat-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-.stat-chip { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-m); padding: 14px 18px; min-width: 0; color: var(--secondary); }
+.stat-row { display: flex; flex-wrap: wrap; gap: 12px; }
+.stat-chip { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-m); padding: 14px 18px; min-width: 140px; color: var(--secondary); }
 .stat-value { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; color: var(--text); }
 .stat-label { font-size: 0.8rem; color: var(--text-muted); }
 
@@ -1170,7 +1137,7 @@ const STYLES = `
   .content { padding: 20px; }
 }
 @media (max-width: 560px) {
-  .stat-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat-chip { min-width: calc(50% - 6px); flex: 1 1 calc(50% - 6px); }
   .topbar { padding: 14px 16px; }
   .user-chip { display: none; }
 }
@@ -1182,41 +1149,6 @@ const STYLES = `
 function GlobalStyles() {
   return <style>{STYLES}</style>;
 }
-
-
-//error boundary will show a message instead of a blank screen
-
-class ErrorBoundary extends React.Component {
-  constructor(props) {
-    super(props);
-    this.state = { hasError: false };
-  }
-  static getDerivedStateFromError() {
-    return { hasError: true };
-  }
-  componentDidCatch(error, info) {
-    console.error('NestLink crashed:', error, info);
-  }
-  render() {
-    if (this.state.hasError) {
-      return (
-        <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 12, fontFamily: 'system-ui, -apple-system, sans-serif', padding: 24, textAlign: 'center', background: '#F2F3EC', color: '#23291F' }}>
-          <h2 style={{ margin: 0, fontSize: '1.3rem' }}>Something went wrong</h2>
-          <p style={{ color: '#6B7161', maxWidth: 360, margin: 0 }}>NestLink hit an unexpected error. Reloading usually fixes it.</p>
-          <button
-            onClick={() => window.location.reload()}
-            style={{ padding: '10px 20px', borderRadius: 8, border: 'none', background: '#C9791F', color: '#fff', fontWeight: 600, cursor: 'pointer', fontSize: '0.9rem' }}
-          >
-            Reload
-          </button>
-        </div>
-      );
-    }
-    return this.props.children;
-  }
-}
-
-//app
 
 export default function NestLinkApp() {
   const [theme, setTheme] = useState('light');
@@ -1235,20 +1167,6 @@ export default function NestLinkApp() {
   const [pets, setPets] = useState(SEED_PETS);
   const [safety, setSafety] = useState(SEED_SAFETY);
 
-  useEffect(() => {
-    const currentPage = NAV.find((item) => item.id === page);
-    document.title = user ? `${currentPage?.label || 'NestLink'} | NestLink` : 'NestLink | Community living';
-  }, [page, user]);
-
-  useEffect(() => {
-    if (!mobileOpen) return undefined;
-    const closeOnEscape = (event) => {
-      if (event.key === 'Escape') setMobileOpen(false);
-    };
-    window.addEventListener('keydown', closeOnEscape);
-    return () => window.removeEventListener('keydown', closeOnEscape);
-  }, [mobileOpen]);
-
   function toggleTheme() {
     setTheme((t) => (t === 'light' ? 'dark' : 'light'));
   }
@@ -1257,12 +1175,12 @@ export default function NestLinkApp() {
     setPoll((p) => (p.voted ? p : { ...p, voted: true, options: p.options.map((o, i) => (i === idx ? { ...o, votes: o.votes + 1 } : o)) }));
   }
 
-  const stats = useMemo(() => ({
+  const stats = {
     maintenanceOpen: maintenance.filter((m) => m.status !== 'Completed').length,
     upcomingEvents: SEED_EVENTS.length,
     marketplaceCount: listings.length,
     helpOpen: helpRequests.length,
-  }), [maintenance, listings, helpRequests]);
+  };
 
   function renderPage() {
     switch (page) {
@@ -1281,21 +1199,19 @@ export default function NestLinkApp() {
   }
 
   return (
-    <ErrorBoundary>
-      <div className="nestlink-root" data-theme={theme}>
-        <GlobalStyles />
-        {!user ? (
-          <LoginScreen theme={theme} onToggleTheme={toggleTheme} onLogin={setUser} />
-        ) : (
-          <div className="app-shell">
-            <Sidebar page={page} onNavigate={setPage} mobileOpen={mobileOpen} onClose={() => setMobileOpen(false)} />
-            <div className="app-main">
-              <TopBar user={user} page={page} theme={theme} onToggleTheme={toggleTheme} onMenu={() => setMobileOpen(true)} onLogout={() => setUser(null)} />
-              <main className="content">{renderPage()}</main>
-            </div>
+    <div className="nestlink-root" data-theme={theme}>
+      <GlobalStyles />
+      {!user ? (
+        <LoginScreen theme={theme} onToggleTheme={toggleTheme} onLogin={setUser} />
+      ) : (
+        <div className="app-shell">
+          <Sidebar page={page} onNavigate={setPage} mobileOpen={mobileOpen} onClose={() => setMobileOpen(false)} />
+          <div className="app-main">
+            <TopBar user={user} page={page} theme={theme} onToggleTheme={toggleTheme} onMenu={() => setMobileOpen(true)} onLogout={() => setUser(null)} />
+            <main className="content">{renderPage()}</main>
           </div>
-        )}
-      </div>
-    </ErrorBoundary>
+        </div>
+      )}
+    </div>
   );
 }
